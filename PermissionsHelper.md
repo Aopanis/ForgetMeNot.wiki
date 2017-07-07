@@ -10,3 +10,5 @@ Permissions helper utility functions should be utilized within an activity class
             Permission.PERMISSION_CAMERA };  
 
 ## Implementation ##
+In order to implement the permissions helper functions, an Activity should have a checkPermissions (or something similar) method that returns void that is called in the onCreate() method of the Activity;
+
