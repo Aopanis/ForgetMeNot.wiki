@@ -1,0 +1,12 @@
+# Permissions Helper #  
+The permissions helper class provides utility functions to help a developer request permissions from the user in a more uniform and simple manner.  
+
+## Setup ##  
+Permissions helper utility functions should be utilized within an activity class. In order to setup the activity for use with the permissions helper, the Activity should have two static final fields, a unique request code and an array of permissions that should be requested.  
+
+    private static final int requestCode = 100;
+    private static final Permission[] permissions = {
+            Permission.PERMISSION_READ_EXTERNAL_STORAGE,
+            Permission.PERMISSION_CAMERA };  
+
+## Implementation ##
