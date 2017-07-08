@@ -9,7 +9,8 @@ Permissions helper utility functions should be utilized within an activity class
             Permission.PERMISSION_READ_EXTERNAL_STORAGE,
             /* any other permissions required by the activity... */ };  
 
-## Implementation ##
+## Implementation ##  
+### Checking Permissions ###  
 In order to implement the permissions helper functions, an Activity should have a checkPermissions (or something similar) method that returns void that is called in the onCreate method of the Activity.  
 
     public class SampleActivity extends Activity {
@@ -28,6 +29,7 @@ In order to implement the permissions helper functions, an Activity should have 
         }
      }  
 
+### Requesting Permissions ###  
 The checkPermissions method should first check if the activity already has the permissions required by using the permission helper's HasPermissions method. If the activity has the permissions, the actions that rely on the permissions can proceed. Otherwise, the method should call the permission helper's RequestPermissions method in order to request the necessary permissions. The RequestPermissions function takes four parameters: a reference to the activity's layout (in order to display Snackbar messages), the unique request code, a reference to the activity itself, and the string array containing the requested permissions.
 
     private void checkPermissions() {
@@ -40,6 +42,7 @@ The checkPermissions method should first check if the activity already has the p
         }
     }  
 
+### Handling the Results of a Permissions Request ### 
 Calling the RequestPermissions function will result in a callback method being called in the activity that requested the permissions. This callback method should handle the results of the permissions requests.
 
     @Override
