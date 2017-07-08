@@ -10,7 +10,7 @@ Permissions helper utility functions should be utilized within an activity class
             /* any other permissions required by the activity... */ };  
 
 ## Implementation ##
-In order to implement the permissions helper functions, an Activity should have a checkPermissions (or something similar) method that returns void that is called in the onCreate() method of the Activity.  
+In order to implement the permissions helper functions, an Activity should have a checkPermissions (or something similar) method that returns void that is called in the onCreate method of the Activity.  
 
     public class SampleActivity extends Activity {
         @Override
@@ -28,4 +28,31 @@ In order to implement the permissions helper functions, an Activity should have 
         }
      }  
 
+The checkPermissions method should first check if the activity already has the permissions required by using the permission helper's HasPermissions method. If the activity has the permissions, the actions that rely on the permissions can proceed. Otherwise, the method should call the permission helper's RequestPermissions method in order to request the necessary permissions. The RequestPermissions function takes four parameters: a reference to the activity's layout (in order to display Snackbar messages), the unique request code, a reference to the activity itself, and the string array containing the requested permissions.
 
+    private void checkPermissions() {
+        if(!PermissionsHelper.HasPermissions(this, this.permissions)) {
+            PermissionsHelper.RequestPermissions(this.findViewById(R.id.sampleActivity),
+                    this.requestCode, this, this.permissions);
+        }
+        else {
+            /* Perform actions that rely on permissions... */
+        }
+    }  
+
+Calling the RequestPermissions function will result in a callback method being called in the activity that requested the permissions. This callback method should handle the results of the permissions requests.
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        if(requestCode == this.requestCode) {
+            for (int i = 0; i < permissions.length; i++) {
+                switch (permissions[i]) {
+                    case Manifest.permission.READ_EXTERNAL_STORAGE:
+                        if(grantResults[i] == PackageManager.PERMISSION_GRANTED) {
+                            /* Perform actions that rely on the READ_EXTERNAL_STORAGE permission... */
+                        }
+                        break;
+                }
+            }
+        }
+    }
